@@ -1,0 +1,193 @@
+<mxfile host="app.diagrams.net" modified="2026-12-07T15:30:00.000Z" agent="Antigravity" version="24.7.17" compressed="false" type="device">
+  <diagram id="dayform-class" name="Class Diagram - Dayform">
+    <mxGraphModel dx="1450" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1480" pageHeight="1040" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="cd_title" value="&lt;b&gt;Class Diagram — Dayform (Sistem Habit Tracker)&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="510" y="15" width="460" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- CLASS: User -->
+        <mxCell id="cls_user" value="&lt;b&gt;User&lt;/b&gt;" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#dbeafe;strokeColor=#1e40af;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="80" y="340" width="270" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_user_attr" value="- id : Integer&#xa;- name : String&#xa;- email : String&#xa;- password : String&#xa;- timezone : String = &quot;Asia/Jakarta&quot;&#xa;- locale : String = &quot;id&quot;&#xa;- createdAt : DateTime" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" vertex="1" parent="cls_user">
+          <mxGeometry y="30" width="270" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_user_sep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#1e40af;" vertex="1" parent="cls_user">
+          <mxGeometry y="150" width="270" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_user_ops" value="+ register(data : Array) : User&#xa;+ verifyPassword(plain : String) : Boolean&#xa;+ updateProfile(timezone : String, locale : String) : void&#xa;+ getTodayDate() : Date" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" vertex="1" parent="cls_user">
+          <mxGeometry y="158" width="270" height="72" as="geometry" />
+        </mxCell>
+
+        <!-- CLASS: PersonalAccessToken -->
+        <mxCell id="cls_token" value="&lt;b&gt;PersonalAccessToken&lt;/b&gt;" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#f1f5f9;strokeColor=#475569;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="80" y="700" width="270" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_token_attr" value="- id : Integer&#xa;- tokenableId : Integer&#xa;- name : String&#xa;- token : String&#xa;- expiresAt : DateTime" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" vertex="1" parent="cls_token">
+          <mxGeometry y="30" width="270" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_token_sep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#475569;" vertex="1" parent="cls_token">
+          <mxGeometry y="115" width="270" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_token_ops" value="+ createToken(user : User) : String&#xa;+ revoke() : void" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" vertex="1" parent="cls_token">
+          <mxGeometry y="123" width="270" height="47" as="geometry" />
+        </mxCell>
+
+        <!-- CLASS: Habit -->
+        <mxCell id="cls_habit" value="&lt;b&gt;Habit&lt;/b&gt;" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#dcfce7;strokeColor=#15803d;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="540" y="340" width="320" height="310" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_habit_attr" value="- id : Integer&#xa;- userId : Integer&#xa;- name : String&#xa;- description : String&#xa;- category : String&#xa;- icon : String&#xa;- color : String&#xa;- frequencyType : String&#xa;- targetDays : Array&#xa;- targetPerWeek : Integer&#xa;- archivedAt : DateTime" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" vertex="1" parent="cls_habit">
+          <mxGeometry y="30" width="320" height="175" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_habit_sep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#15803d;" vertex="1" parent="cls_habit">
+          <mxGeometry y="205" width="320" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_habit_ops" value="+ isScheduledOn(date : Date) : Boolean&#xa;+ archive() : void&#xa;+ restore() : void&#xa;+ isArchived() : Boolean&#xa;+ updateSchedule(type : String, config : Array) : void" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" vertex="1" parent="cls_habit">
+          <mxGeometry y="213" width="320" height="97" as="geometry" />
+        </mxCell>
+
+        <!-- CLASS: HabitLog -->
+        <mxCell id="cls_log" value="&lt;b&gt;HabitLog&lt;/b&gt;" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#fef3c7;strokeColor=#b45309;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="340" width="280" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_log_attr" value="- id : Integer&#xa;- habitId : Integer&#xa;- userId : Integer&#xa;- completedDate : Date&#xa;- note : String&#xa;- createdAt : DateTime" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" vertex="1" parent="cls_log">
+          <mxGeometry y="30" width="280" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_log_sep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#b45309;" vertex="1" parent="cls_log">
+          <mxGeometry y="130" width="280" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_log_ops" value="+ toggleCheckIn(habitId : Integer, date : Date) : Boolean&#xa;+ isWithinBackfillLimit(date : Date, today : Date) : Boolean" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" vertex="1" parent="cls_log">
+          <mxGeometry y="138" width="280" height="52" as="geometry" />
+        </mxCell>
+
+        <!-- CLASS: AuthController -->
+        <mxCell id="cls_auth_ctrl" value="&lt;b&gt;AuthController&lt;/b&gt;" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#ede9fe;strokeColor=#6d28d9;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="80" y="80" width="270" height="145" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_auth_attr" value="- tokenName : String = &quot;dayform-spa&quot;" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" vertex="1" parent="cls_auth_ctrl">
+          <mxGeometry y="30" width="270" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_auth_sep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#6d28d9;" vertex="1" parent="cls_auth_ctrl">
+          <mxGeometry y="60" width="270" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_auth_ops" value="+ register(request : Array) : JsonResponse&#xa;+ login(request : Array) : JsonResponse&#xa;+ logout(user : User) : JsonResponse&#xa;+ me(user : User) : JsonResponse" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" vertex="1" parent="cls_auth_ctrl">
+          <mxGeometry y="68" width="270" height="77" as="geometry" />
+        </mxCell>
+
+        <!-- CLASS: HabitController -->
+        <mxCell id="cls_habit_ctrl" value="&lt;b&gt;HabitController&lt;/b&gt;" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#ede9fe;strokeColor=#6d28d9;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="540" y="80" width="320" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_habit_ctrl_attr" value="- streakCalculator : StreakCalculator" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" vertex="1" parent="cls_habit_ctrl">
+          <mxGeometry y="30" width="320" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_habit_ctrl_sep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#6d28d9;" vertex="1" parent="cls_habit_ctrl">
+          <mxGeometry y="60" width="320" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_habit_ctrl_ops" value="+ index(user : User) : JsonResponse&#xa;+ today(user : User) : JsonResponse&#xa;+ store(request : Array) : JsonResponse&#xa;+ update(habit : Habit, request : Array) : JsonResponse&#xa;+ destroy(habit : Habit) : JsonResponse" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" vertex="1" parent="cls_habit_ctrl">
+          <mxGeometry y="68" width="320" height="92" as="geometry" />
+        </mxCell>
+
+        <!-- CLASS: CheckInController -->
+        <mxCell id="cls_checkin_ctrl" value="&lt;b&gt;CheckInController&lt;/b&gt;" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#ede9fe;strokeColor=#6d28d9;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="80" width="280" height="145" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_checkin_attr" value="- streakCalculator : StreakCalculator&#xa;- maxBackfillDays : Integer = 7" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" vertex="1" parent="cls_checkin_ctrl">
+          <mxGeometry y="30" width="280" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_checkin_sep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#6d28d9;" vertex="1" parent="cls_checkin_ctrl">
+          <mxGeometry y="70" width="280" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_checkin_ops" value="+ store(habit : Habit, date : Date) : JsonResponse&#xa;+ stats(habit : Habit) : JsonResponse" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" vertex="1" parent="cls_checkin_ctrl">
+          <mxGeometry y="78" width="280" height="67" as="geometry" />
+        </mxCell>
+
+        <!-- CLASS: StreakCalculator (Service) -->
+        <mxCell id="cls_streak" value="&lt;b&gt;StreakCalculator&lt;/b&gt;" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#fce7f3;strokeColor=#be185d;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="540" y="750" width="320" height="165" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_streak_attr" value="- weekStartDay : String = &quot;Monday&quot;" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" vertex="1" parent="cls_streak">
+          <mxGeometry y="30" width="320" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_streak_sep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#be185d;" vertex="1" parent="cls_streak">
+          <mxGeometry y="60" width="320" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_streak_ops" value="+ calculate(habit : Habit, logs : Array) : Array&#xa;- calculateDailyStreak(habit : Habit, dates : Array) : Array&#xa;- calculateWeeklyStreak(target : Integer, dates : Array) : Array&#xa;+ completionRate7Days(habit : Habit, logs : Array) : Integer" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" vertex="1" parent="cls_streak">
+          <mxGeometry y="68" width="320" height="97" as="geometry" />
+        </mxCell>
+
+        <!-- RELATIONSHIPS -->
+        <!-- User ◆── PersonalAccessToken (Composition 1 to 0..*) -->
+        <mxCell id="rel_user_token" value="memiliki" style="endArrow=none;startArrow=diamondThin;startFill=1;startSize=14;html=1;strokeWidth=1.5;strokeColor=#1e293b;" edge="1" parent="1" source="cls_user" target="cls_token">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m_ut_1" value="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="180" y="575" width="25" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="m_ut_2" value="0..*" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="175" y="675" width="30" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- User ◆── Habit (Composition 1 to 0..*) -->
+        <mxCell id="rel_user_habit" value="memiliki ►" style="endArrow=none;startArrow=diamondThin;startFill=1;startSize=14;html=1;strokeWidth=1.5;strokeColor=#1e293b;" edge="1" parent="1" source="cls_user" target="cls_habit">
+          <mxGeometry y="12" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_uh_1" value="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="355" y="430" width="25" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="m_uh_2" value="0..*" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="505" y="430" width="30" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- Habit ◆── HabitLog (Composition 1 to 0..*) -->
+        <mxCell id="rel_habit_log" value="mencatat ►" style="endArrow=none;startArrow=diamondThin;startFill=1;startSize=14;html=1;strokeWidth=1.5;strokeColor=#1e293b;" edge="1" parent="1" source="cls_habit" target="cls_log">
+          <mxGeometry y="12" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_hl_1" value="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="865" y="430" width="25" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="m_hl_2" value="0..*" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1025" y="430" width="30" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- Dependencies: Controllers -> Entities & StreakCalculator -->
+        <mxCell id="dep_auth_user" value="&amp;laquo;use&amp;raquo;" style="endArrow=open;dashed=1;html=1;strokeWidth=1.3;strokeColor=#6d28d9;" edge="1" parent="1" source="cls_auth_ctrl" target="cls_user">
+          <mxGeometry x="-0.1" y="20" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dep_habit_ctrl_habit" value="&amp;laquo;use&amp;raquo;" style="endArrow=open;dashed=1;html=1;strokeWidth=1.3;strokeColor=#6d28d9;" edge="1" parent="1" source="cls_habit_ctrl" target="cls_habit">
+          <mxGeometry x="-0.1" y="20" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dep_checkin_log" value="&amp;laquo;use&amp;raquo;" style="endArrow=open;dashed=1;html=1;strokeWidth=1.3;strokeColor=#6d28d9;" edge="1" parent="1" source="cls_checkin_ctrl" target="cls_log">
+          <mxGeometry x="-0.1" y="20" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dep_checkin_habit" value="&amp;laquo;use&amp;raquo;" style="endArrow=open;dashed=1;html=1;strokeWidth=1.3;strokeColor=#6d28d9;edgeStyle=orthogonalEdgeStyle;rounded=1;exitX=0;exitY=0.75;entryX=1;entryY=0.15;" edge="1" parent="1" source="cls_checkin_ctrl" target="cls_habit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dep_streak_habit" value="&amp;laquo;analyze&amp;raquo;" style="endArrow=open;dashed=1;html=1;strokeWidth=1.3;strokeColor=#be185d;" edge="1" parent="1" source="cls_streak" target="cls_habit">
+          <mxGeometry x="-0.1" y="24" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dep_streak_log" value="&amp;laquo;read&amp;raquo;" style="endArrow=open;dashed=1;html=1;strokeWidth=1.3;strokeColor=#be185d;edgeStyle=orthogonalEdgeStyle;rounded=1;exitX=1;exitY=0.5;entryX=0.5;entryY=1;" edge="1" parent="1" source="cls_streak" target="cls_log">
+          <mxGeometry y="-12" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

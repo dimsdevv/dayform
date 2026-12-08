@@ -1,0 +1,157 @@
+<mxfile host="app.diagrams.net" modified="2026-12-08T05:00:00.000Z" agent="Antigravity" version="24.7.17" type="device">
+  <diagram id="dayform-package-diagram" name="Package Diagram - Dayform">
+    <mxGraphModel dx="1422" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1420" pageHeight="860" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Judul Diagram -->
+        <mxCell id="pkg_title" value="&lt;b&gt;Package Diagram — Dayform (Habit Tracker Web App)&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:12px;color:#475569;&quot;&gt;Arsitektur Modular Berbasis Layer &amp;amp; Domain (Sesuai TM-07 Package Diagram)&lt;/span&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="210" y="16" width="500" height="44" as="geometry" />
+        </mxCell>
+
+        <!-- Layer 1: Presentation / UI -->
+        <mxCell id="pkg_ui_tab" value="&lt;b&gt;Presentation::UI (HCI Layer)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontSize=12;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="80" y="72" width="220" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_ui_body" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#2563eb;" vertex="1" parent="1">
+          <mxGeometry x="80" y="98" width="780" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="ui_auth" value="&lt;b&gt;AuthUI&lt;/b&gt;&lt;br&gt;LoginPage, RegisterPage" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#93c5fd;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="100" y="116" width="170" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="ui_today" value="&lt;b&gt;TodayUI&lt;/b&gt;&lt;br&gt;TodayPage, CheckCard" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#93c5fd;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="290" y="116" width="170" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="ui_habit" value="&lt;b&gt;HabitUI&lt;/b&gt;&lt;br&gt;HabitsPage, DetailPage" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#93c5fd;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="480" y="116" width="170" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="ui_shared" value="&lt;b&gt;Settings &amp;amp; Shared&lt;/b&gt;&lt;br&gt;SettingsPage, ApiClient, i18n" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#93c5fd;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="670" y="116" width="170" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Layer 2: Application / Controllers -->
+        <mxCell id="pkg_app_tab" value="&lt;b&gt;Application::Controllers (REST API)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ede9fe;strokeColor=#7c3aed;fontSize=12;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="80" y="254" width="265" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_app_body" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f3ff;strokeColor=#7c3aed;" vertex="1" parent="1">
+          <mxGeometry x="80" y="280" width="780" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="app_auth" value="&lt;b&gt;AuthController&lt;/b&gt;&lt;br&gt;register, login, logout" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#c4b5fd;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="100" y="298" width="170" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="app_habit" value="&lt;b&gt;HabitController&lt;/b&gt;&lt;br&gt;CRUD, archive, restore" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#c4b5fd;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="290" y="298" width="170" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="app_checkin" value="&lt;b&gt;CheckinController&lt;/b&gt;&lt;br&gt;today, toggle, stats" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#c4b5fd;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="480" y="298" width="170" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="app_settings" value="&lt;b&gt;SettingsController&lt;/b&gt;&lt;br&gt;profile, timezone, locale" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#c4b5fd;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="670" y="298" width="170" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Layer 3: Problem Domain (3 Packages Sejajar dengan jarak 95px) -->
+        <mxCell id="pkg_user_tab" value="&lt;b&gt;Domain::User &amp;amp; Auth&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d1fae5;strokeColor=#059669;fontSize=12;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="60" y="446" width="150" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_user_body" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ecfdf5;strokeColor=#059669;" vertex="1" parent="1">
+          <mxGeometry x="60" y="472" width="220" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="dom_user_cls" value="+ User&lt;br&gt;+ PersonalAccessToken&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#475569;&quot;&gt;Auth, Profile, Timezone&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6ee7b7;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="75" y="488" width="190" height="72" as="geometry" />
+        </mxCell>
+
+        <mxCell id="pkg_habit_tab" value="&lt;b&gt;Domain::Habit&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d1fae5;strokeColor=#059669;fontSize=12;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="375" y="446" width="120" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_habit_body" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ecfdf5;strokeColor=#059669;" vertex="1" parent="1">
+          <mxGeometry x="375" y="472" width="220" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="dom_habit_cls" value="+ Habit&lt;br&gt;+ FrequencyRule&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#475569;&quot;&gt;Schedule, Archive, Metadata&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6ee7b7;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="390" y="488" width="190" height="72" as="geometry" />
+        </mxCell>
+
+        <mxCell id="pkg_checkin_tab" value="&lt;b&gt;Domain::Checkin &amp;amp; Streak&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d1fae5;strokeColor=#059669;fontSize=12;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="690" y="446" width="175" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_checkin_body" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ecfdf5;strokeColor=#059669;" vertex="1" parent="1">
+          <mxGeometry x="690" y="472" width="220" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="dom_checkin_cls" value="+ HabitLog&lt;br&gt;+ StreakCalculator&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#475569;&quot;&gt;7-Day Backfill, Streak Logic&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6ee7b7;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="705" y="488" width="190" height="72" as="geometry" />
+        </mxCell>
+
+        <!-- Layer 4: Data Management / Persistence -->
+        <mxCell id="pkg_dm_tab" value="&lt;b&gt;Data Management (Persistence Layer)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#d97706;fontSize=12;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="80" y="646" width="275" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_dm_body" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fffbeb;strokeColor=#d97706;" vertex="1" parent="1">
+          <mxGeometry x="80" y="672" width="780" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="dm_orm" value="&lt;b&gt;Eloquent ORM &amp;amp; Migrations&lt;/b&gt;&lt;br&gt;Query Builder, Validation, Timestamps" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#fcd34d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="105" y="692" width="345" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="dm_tables" value="&lt;b&gt;Relational Database Tables&lt;/b&gt;&lt;br&gt;users, personal_access_tokens, habits, habit_logs" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#fcd34d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="490" y="692" width="345" height="64" as="geometry" />
+        </mxCell>
+
+        <!-- Dependency Arrows (Menempel presisi ke badan package, bebas tab) -->
+        <mxCell id="dep_ui_app" value="&amp;laquo;use&amp;raquo;" style="endArrow=open;dashed=1;html=1;strokeWidth=1.5;strokeColor=#334155;exitX=0.538;exitY=1;entryX=0.538;entryY=0;" edge="1" parent="1" source="pkg_ui_body" target="pkg_app_body">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="dep_app_user" value="&amp;laquo;use&amp;raquo;" style="endArrow=open;dashed=1;html=1;strokeWidth=1.5;strokeColor=#334155;edgeStyle=orthogonalEdgeStyle;rounded=1;exitX=0.205;exitY=1;entryX=0.82;entryY=0;" edge="1" parent="1" source="pkg_app_body" target="pkg_user_body">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="dep_app_habit" value="&amp;laquo;use&amp;raquo;" style="endArrow=open;dashed=1;html=1;strokeWidth=1.5;strokeColor=#334155;edgeStyle=orthogonalEdgeStyle;rounded=1;exitX=0.59;exitY=1;entryX=0.75;entryY=0;" edge="1" parent="1" source="pkg_app_body" target="pkg_habit_body">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="dep_app_checkin" value="&amp;laquo;use&amp;raquo;" style="endArrow=open;dashed=1;html=1;strokeWidth=1.5;strokeColor=#334155;edgeStyle=orthogonalEdgeStyle;rounded=1;exitX=0.92;exitY=1;entryX=0.88;entryY=0;" edge="1" parent="1" source="pkg_app_body" target="pkg_checkin_body">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="dep_habit_user" value="&amp;laquo;use&amp;raquo;" style="endArrow=open;dashed=1;html=1;strokeWidth=1.5;strokeColor=#059669;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="pkg_habit_body" target="pkg_user_body">
+          <mxGeometry y="12" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="dep_checkin_habit" value="&amp;laquo;use&amp;raquo;" style="endArrow=open;dashed=1;html=1;strokeWidth=1.5;strokeColor=#059669;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="pkg_checkin_body" target="pkg_habit_body">
+          <mxGeometry y="12" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="dep_user_dm" value="&amp;laquo;access&amp;raquo;" style="endArrow=open;dashed=1;html=1;strokeWidth=1.5;strokeColor=#b45309;edgeStyle=orthogonalEdgeStyle;rounded=1;exitX=0.5;exitY=1;entryX=0.41;entryY=0;" edge="1" parent="1" source="pkg_user_body" target="pkg_dm_body">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="170" y="618" />
+              <mxPoint x="400" y="618" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="dep_habit_dm" value="&amp;laquo;access&amp;raquo;" style="endArrow=open;dashed=1;html=1;strokeWidth=1.5;strokeColor=#b45309;exitX=0.5;exitY=1;entryX=0.519;entryY=0;" edge="1" parent="1" source="pkg_habit_body" target="pkg_dm_body">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="dep_checkin_dm" value="&amp;laquo;access&amp;raquo;" style="endArrow=open;dashed=1;html=1;strokeWidth=1.5;strokeColor=#b45309;edgeStyle=orthogonalEdgeStyle;rounded=1;exitX=0.5;exitY=1;entryX=0.85;entryY=0;" edge="1" parent="1" source="pkg_checkin_body" target="pkg_dm_body">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="800" y="618" />
+              <mxPoint x="743" y="618" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Panel Metrik Coupling & Instability (Sesuai TM-07) -->
+        <mxCell id="metric_panel" value="&lt;b&gt;Analisis Module Coupling &amp;amp; Instability (TM-07)&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#475569;&quot;&gt;Rumus: I = Ce / (Ca + Ce) | Ca = masuk, Ce = keluar&lt;/span&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left;font-size:11px;line-height:1.55;&quot;&gt;&lt;b&gt;1. Presentation::UI&lt;/b&gt;&lt;br&gt;• Ca = 0, Ce = 1 → &lt;b&gt;I = 1,00&lt;/b&gt; (Sangat Tidak Stabil / UI Layer)&lt;br&gt;&lt;br&gt;&lt;b&gt;2. Application::Controllers&lt;/b&gt;&lt;br&gt;• Ca = 1, Ce = 3 → &lt;b&gt;I = 0,75&lt;/b&gt; (Tidak Stabil / Orkestrator)&lt;br&gt;&lt;br&gt;&lt;b&gt;3. Domain::User &amp;amp; Auth&lt;/b&gt;&lt;br&gt;• Ca = 2, Ce = 1 → &lt;b&gt;I = 0,33&lt;/b&gt; (&lt;span style=&quot;color:#059669;&quot;&gt;Stabil&lt;/span&gt;)&lt;br&gt;&lt;br&gt;&lt;b&gt;4. Domain::Habit&lt;/b&gt;&lt;br&gt;• Ca = 2, Ce = 2 → &lt;b&gt;I = 0,50&lt;/b&gt; (Seimbang)&lt;br&gt;&lt;br&gt;&lt;b&gt;5. Domain::Checkin &amp;amp; Streak&lt;/b&gt;&lt;br&gt;• Ca = 1, Ce = 2 → &lt;b&gt;I = 0,67&lt;/b&gt; (Tidak Stabil)&lt;br&gt;&lt;br&gt;&lt;b&gt;6. Data Management&lt;/b&gt;&lt;br&gt;• Ca = 3, Ce = 0 → &lt;b&gt;I = 0,00&lt;/b&gt; (&lt;span style=&quot;color:#059669;&quot;&gt;Sangat Stabil / Fondasi&lt;/span&gt;)&lt;br&gt;&lt;hr&gt;&lt;b&gt;Instability Rata-rata:&lt;/b&gt; (1,00 + 0,75 + 0,33 + 0,50 + 0,67 + 0,00) / 6 = &lt;b&gt;0,54 (Seimbang)&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;b&gt;Catatan Arsitektur:&lt;/b&gt;&lt;br&gt;Dependensi hanya mengalir dari layer yang lebih tinggi/fleksibel (UI &amp;amp; Controller) menuju layer Domain dan Data Management yang stabil.&lt;/div&gt;" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;verticalAlign=top;align=center;spacingTop=14;spacingLeft=18;spacingRight=18;spacingBottom=14;fillColor=#f8fafc;strokeColor=#94a3b8;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="945" y="72" width="420" height="704" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

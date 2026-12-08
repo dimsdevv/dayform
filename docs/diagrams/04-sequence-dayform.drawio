@@ -1,0 +1,355 @@
+<mxfile host="app.diagrams.net" modified="2026-12-07T15:35:00.000Z" agent="Antigravity" version="24.7.17" compressed="false" type="device">
+  <diagram id="sd01-login" name="SD-01 Login Pengguna">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="860" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sd1_title" value="&lt;b&gt;Sequence Diagram (SD-01) — Login Pengguna Dayform&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="380" y="15" width="440" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Lifelines -->
+        <mxCell id="sd1_actor" value="&lt;b&gt;Pengguna&lt;/b&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#fef3c7;strokeColor=#d97706;" vertex="1" parent="1">
+          <mxGeometry x="115" y="70" width="35" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="sd1_ll_actor" value="" style="endArrow=none;dashed=1;html=1;strokeWidth=1.5;strokeColor=#64748b;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="132" y="160" as="sourcePoint" />
+            <mxPoint x="132" y="760" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="sd1_b1" value="&amp;laquo;boundary&amp;raquo;&lt;br&gt;&lt;b&gt;:FormLogin&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="320" y="75" width="150" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="sd1_ll_b1" value="" style="endArrow=none;dashed=1;html=1;strokeWidth=1.5;strokeColor=#64748b;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="395" y="130" as="sourcePoint" />
+            <mxPoint x="395" y="760" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="sd1_c1" value="&amp;laquo;control&amp;raquo;&lt;br&gt;&lt;b&gt;:AuthController&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ede9fe;strokeColor=#7c3aed;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="600" y="75" width="160" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="sd1_ll_c1" value="" style="endArrow=none;dashed=1;html=1;strokeWidth=1.5;strokeColor=#64748b;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="680" y="130" as="sourcePoint" />
+            <mxPoint x="680" y="760" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="sd1_e1" value="&amp;laquo;entity&amp;raquo;&lt;br&gt;&lt;b&gt;:User&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="910" y="75" width="140" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="sd1_ll_e1" value="" style="endArrow=none;dashed=1;html=1;strokeWidth=1.5;strokeColor=#64748b;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="980" y="130" as="sourcePoint" />
+            <mxPoint x="980" y="760" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Combined Fragment: alt -->
+        <mxCell id="sd1_alt_box" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#334155;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="80" y="420" width="960" height="295" as="geometry" />
+        </mxCell>
+        <mxCell id="sd1_alt_tag" value="&lt;b&gt;alt&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e2e8f0;strokeColor=#334155;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="80" y="420" width="55" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="sd1_alt_cond1" value="[kredensial tidak valid]" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="145" y="420" width="170" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="sd1_alt_div" value="" style="endArrow=none;dashed=1;html=1;strokeWidth=1.5;strokeColor=#334155;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="80" y="545" as="sourcePoint" />
+            <mxPoint x="1040" y="545" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sd1_alt_cond2" value="[kredensial valid]" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="145" y="550" width="150" height="25" as="geometry" />
+        </mxCell>
+
+        <!-- Messages -->
+        <mxCell id="sd1_m1" value="1: isiKredensial(email, password)" style="endArrow=block;endFill=1;html=1;strokeWidth=1.5;" edge="1" parent="1">
+          <mxGeometry y="12" relative="1" as="geometry">
+            <mxPoint x="132" y="200" as="sourcePoint" />
+            <mxPoint x="395" y="200" as="targetPoint" />
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sd1_m2" value="2: validasiFormatInput()" style="endArrow=block;endFill=1;html=1;strokeWidth=1.5;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1">
+          <mxGeometry x="0.1" y="15" relative="1" as="geometry">
+            <mxPoint x="395" y="230" as="sourcePoint" />
+            <mxPoint x="395" y="265" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="455" y="230" />
+              <mxPoint x="455" y="265" />
+            </Array>
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sd1_m3" value="3: login(email, password)" style="endArrow=block;endFill=1;html=1;strokeWidth=1.5;" edge="1" parent="1">
+          <mxGeometry y="12" relative="1" as="geometry">
+            <mxPoint x="395" y="300" as="sourcePoint" />
+            <mxPoint x="680" y="300" as="targetPoint" />
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sd1_m4" value="4: findByEmail(email)" style="endArrow=block;endFill=1;html=1;strokeWidth=1.5;" edge="1" parent="1">
+          <mxGeometry y="12" relative="1" as="geometry">
+            <mxPoint x="680" y="340" as="sourcePoint" />
+            <mxPoint x="980" y="340" as="targetPoint" />
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sd1_m4_ret" value="dataUser / null" style="endArrow=open;dashed=1;html=1;strokeWidth=1.5;" edge="1" parent="1">
+          <mxGeometry y="-14" relative="1" as="geometry">
+            <mxPoint x="980" y="385" as="sourcePoint" />
+            <mxPoint x="680" y="385" as="targetPoint" />
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Alt 1 -->
+        <mxCell id="sd1_m5_err" value="401 Unauthorized" style="endArrow=open;dashed=1;html=1;strokeWidth=1.5;strokeColor=#dc2626;" edge="1" parent="1">
+          <mxGeometry y="-14" relative="1" as="geometry">
+            <mxPoint x="680" y="470" as="sourcePoint" />
+            <mxPoint x="395" y="470" as="targetPoint" />
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sd1_m6_err" value="5: tampilkanErrorLogin()" style="endArrow=block;endFill=1;html=1;strokeWidth=1.5;strokeColor=#dc2626;" edge="1" parent="1">
+          <mxGeometry y="12" relative="1" as="geometry">
+            <mxPoint x="395" y="510" as="sourcePoint" />
+            <mxPoint x="132" y="510" as="targetPoint" />
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Alt 2 -->
+        <mxCell id="sd1_m7" value="6: createToken(&quot;dayform-spa&quot;)" style="endArrow=block;endFill=1;html=1;strokeWidth=1.5;" edge="1" parent="1">
+          <mxGeometry y="12" relative="1" as="geometry">
+            <mxPoint x="680" y="600" as="sourcePoint" />
+            <mxPoint x="980" y="600" as="targetPoint" />
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sd1_m7_ret" value="accessToken + userProfile" style="endArrow=open;dashed=1;html=1;strokeWidth=1.5;" edge="1" parent="1">
+          <mxGeometry y="-14" relative="1" as="geometry">
+            <mxPoint x="980" y="640" as="sourcePoint" />
+            <mxPoint x="680" y="640" as="targetPoint" />
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sd1_m8_ret" value="200 OK (token, user)" style="endArrow=open;dashed=1;html=1;strokeWidth=1.5;strokeColor=#16a34a;" edge="1" parent="1">
+          <mxGeometry y="-14" relative="1" as="geometry">
+            <mxPoint x="680" y="675" as="sourcePoint" />
+            <mxPoint x="395" y="675" as="targetPoint" />
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sd1_m9" value="7: arahkanKeHariIni()" style="endArrow=block;endFill=1;html=1;strokeWidth=1.5;strokeColor=#16a34a;" edge="1" parent="1">
+          <mxGeometry y="12" relative="1" as="geometry">
+            <mxPoint x="395" y="700" as="sourcePoint" />
+            <mxPoint x="132" y="700" as="targetPoint" />
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <diagram id="sd02-checkin" name="SD-02 Check-in &amp; Streak">
+    <mxGraphModel dx="1450" dy="960" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1480" pageHeight="960" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sd2_title" value="&lt;b&gt;Sequence Diagram (SD-02) — Check-in Kebiasaan &amp;amp; Hitung Ulang Streak&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="440" y="15" width="580" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Lifelines -->
+        <mxCell id="sd2_actor" value="&lt;b&gt;Pengguna&lt;/b&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#fef3c7;strokeColor=#d97706;" vertex="1" parent="1">
+          <mxGeometry x="75" y="70" width="35" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="sd2_ll_actor" value="" style="endArrow=none;dashed=1;html=1;strokeWidth=1.5;strokeColor=#64748b;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="92" y="160" as="sourcePoint" />
+            <mxPoint x="92" y="880" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="sd2_b1" value="&amp;laquo;boundary&amp;raquo;&lt;br&gt;&lt;b&gt;:HalamanHariIni&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="230" y="75" width="150" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="sd2_ll_b1" value="" style="endArrow=none;dashed=1;html=1;strokeWidth=1.5;strokeColor=#64748b;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="305" y="130" as="sourcePoint" />
+            <mxPoint x="305" y="880" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="sd2_c1" value="&amp;laquo;control&amp;raquo;&lt;br&gt;&lt;b&gt;:CheckInController&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ede9fe;strokeColor=#7c3aed;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="470" y="75" width="160" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="sd2_ll_c1" value="" style="endArrow=none;dashed=1;html=1;strokeWidth=1.5;strokeColor=#64748b;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="550" y="130" as="sourcePoint" />
+            <mxPoint x="550" y="880" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="sd2_e1" value="&amp;laquo;entity&amp;raquo;&lt;br&gt;&lt;b&gt;:Habit&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="720" y="75" width="130" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="sd2_ll_e1" value="" style="endArrow=none;dashed=1;html=1;strokeWidth=1.5;strokeColor=#64748b;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="785" y="130" as="sourcePoint" />
+            <mxPoint x="785" y="880" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="sd2_e2" value="&amp;laquo;entity&amp;raquo;&lt;br&gt;&lt;b&gt;:HabitLog&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#b45309;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="940" y="75" width="140" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="sd2_ll_e2" value="" style="endArrow=none;dashed=1;html=1;strokeWidth=1.5;strokeColor=#64748b;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1010" y="130" as="sourcePoint" />
+            <mxPoint x="1010" y="880" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="sd2_c2" value="&amp;laquo;control&amp;raquo;&lt;br&gt;&lt;b&gt;:StreakCalculator&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fce7f3;strokeColor=#be185d;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1170" y="75" width="160" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="sd2_ll_c2" value="" style="endArrow=none;dashed=1;html=1;strokeWidth=1.5;strokeColor=#64748b;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1250" y="130" as="sourcePoint" />
+            <mxPoint x="1250" y="880" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Combined Fragment: alt -->
+        <mxCell id="sd2_alt_box" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#334155;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="50" y="425" width="1320" height="415" as="geometry" />
+        </mxCell>
+        <mxCell id="sd2_alt_tag" value="&lt;b&gt;alt&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e2e8f0;strokeColor=#334155;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="50" y="425" width="55" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="sd2_alt_cond1" value="[tanggal di luar batas 7 hari / masa depan]" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="115" y="425" width="290" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="sd2_alt_div" value="" style="endArrow=none;dashed=1;html=1;strokeWidth=1.5;strokeColor=#334155;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="50" y="545" as="sourcePoint" />
+            <mxPoint x="1370" y="545" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sd2_alt_cond2" value="[tanggal valid]" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="115" y="550" width="150" height="25" as="geometry" />
+        </mxCell>
+
+        <!-- Messages -->
+        <mxCell id="sd2_m1" value="1: klikCheckIn(habitId, date)" style="endArrow=block;endFill=1;html=1;strokeWidth=1.5;" edge="1" parent="1">
+          <mxGeometry y="12" relative="1" as="geometry">
+            <mxPoint x="92" y="195" as="sourcePoint" />
+            <mxPoint x="305" y="195" as="targetPoint" />
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sd2_m2" value="2: toggleCheckIn(habitId, date)" style="endArrow=block;endFill=1;html=1;strokeWidth=1.5;" edge="1" parent="1">
+          <mxGeometry y="12" relative="1" as="geometry">
+            <mxPoint x="305" y="235" as="sourcePoint" />
+            <mxPoint x="550" y="235" as="targetPoint" />
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sd2_m3" value="3: findOwnedHabit(habitId, userId)" style="endArrow=block;endFill=1;html=1;strokeWidth=1.5;" edge="1" parent="1">
+          <mxGeometry y="12" relative="1" as="geometry">
+            <mxPoint x="550" y="275" as="sourcePoint" />
+            <mxPoint x="785" y="275" as="targetPoint" />
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sd2_m3_ret" value="habit" style="endArrow=open;dashed=1;html=1;strokeWidth=1.5;" edge="1" parent="1">
+          <mxGeometry y="-14" relative="1" as="geometry">
+            <mxPoint x="785" y="315" as="sourcePoint" />
+            <mxPoint x="550" y="315" as="targetPoint" />
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sd2_m4" value="4: validasiBatasTanggal(date, today)" style="endArrow=block;endFill=1;html=1;strokeWidth=1.5;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1">
+          <mxGeometry x="0.1" y="18" relative="1" as="geometry">
+            <mxPoint x="550" y="350" as="sourcePoint" />
+            <mxPoint x="550" y="390" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="615" y="350" />
+              <mxPoint x="615" y="390" />
+            </Array>
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Alt 1 -->
+        <mxCell id="sd2_m5_err" value="422 Unprocessable Entity" style="endArrow=open;dashed=1;html=1;strokeWidth=1.5;strokeColor=#dc2626;" edge="1" parent="1">
+          <mxGeometry y="-14" relative="1" as="geometry">
+            <mxPoint x="550" y="475" as="sourcePoint" />
+            <mxPoint x="305" y="475" as="targetPoint" />
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sd2_m6_err" value="5: tampilkanPeringatan()" style="endArrow=block;endFill=1;html=1;strokeWidth=1.5;strokeColor=#dc2626;" edge="1" parent="1">
+          <mxGeometry y="12" relative="1" as="geometry">
+            <mxPoint x="305" y="515" as="sourcePoint" />
+            <mxPoint x="92" y="515" as="targetPoint" />
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Alt 2 -->
+        <mxCell id="sd2_m7" value="6: toggleLog(habitId, date)" style="endArrow=block;endFill=1;html=1;strokeWidth=1.5;" edge="1" parent="1">
+          <mxGeometry y="12" relative="1" as="geometry">
+            <mxPoint x="550" y="600" as="sourcePoint" />
+            <mxPoint x="1010" y="600" as="targetPoint" />
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sd2_m7_ret" value="logsUpdated" style="endArrow=open;dashed=1;html=1;strokeWidth=1.5;" edge="1" parent="1">
+          <mxGeometry y="-14" relative="1" as="geometry">
+            <mxPoint x="1010" y="640" as="sourcePoint" />
+            <mxPoint x="550" y="640" as="targetPoint" />
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sd2_m8" value="7: calculate(habit, logsUpdated)" style="endArrow=block;endFill=1;html=1;strokeWidth=1.5;" edge="1" parent="1">
+          <mxGeometry y="12" relative="1" as="geometry">
+            <mxPoint x="550" y="690" as="sourcePoint" />
+            <mxPoint x="1250" y="690" as="targetPoint" />
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sd2_m8_ret" value="currentStreak, bestStreak" style="endArrow=open;dashed=1;html=1;strokeWidth=1.5;" edge="1" parent="1">
+          <mxGeometry y="-14" relative="1" as="geometry">
+            <mxPoint x="1250" y="730" as="sourcePoint" />
+            <mxPoint x="550" y="730" as="targetPoint" />
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sd2_m9_ret" value="200 OK (status, streak)" style="endArrow=open;dashed=1;html=1;strokeWidth=1.5;strokeColor=#16a34a;" edge="1" parent="1">
+          <mxGeometry y="-14" relative="1" as="geometry">
+            <mxPoint x="550" y="775" as="sourcePoint" />
+            <mxPoint x="305" y="775" as="targetPoint" />
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sd2_m10" value="8: perbaruiTampilanStreak()" style="endArrow=block;endFill=1;html=1;strokeWidth=1.5;strokeColor=#16a34a;" edge="1" parent="1">
+          <mxGeometry y="12" relative="1" as="geometry">
+            <mxPoint x="305" y="815" as="sourcePoint" />
+            <mxPoint x="92" y="815" as="targetPoint" />
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
