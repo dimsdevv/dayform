@@ -1,0 +1,86 @@
+<mxfile host="app.diagrams.net" modified="2026-12-08T09:22:00.000Z" agent="Antigravity" version="24.7.17" type="device">
+  <diagram id="dayform-erd" name="ERD - Dayform (Basis Data 01)">
+    <mxGraphModel dx="1420" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1360" pageHeight="780" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Judul -->
+        <mxCell id="erd_title" value="&lt;b&gt;Entity Relationship Diagram (ERD) — Dayform Database Schema&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:12px;color:#475569;&quot;&gt;Skema Relasional Ternormalisasi (1NF, 2NF, 3NF) — Selaras dengan Laravel Migrations &amp;amp; Basis Data 01&lt;/span&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="340" y="18" width="680" height="44" as="geometry" />
+        </mxCell>
+
+        <!-- Tabel: users -->
+        <mxCell id="tbl_users" value="&lt;b&gt;users&lt;/b&gt;" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#dbeafe;strokeColor=#1d4ed8;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="60" y="90" width="350" height="236" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_users_cols" value="&lt;b&gt;[PK]&lt;/b&gt; id : BIGINT UNSIGNED (AI)&lt;br&gt;name : VARCHAR(255) NOT NULL&lt;br&gt;&lt;b&gt;[UQ]&lt;/b&gt; email : VARCHAR(255) NOT NULL UNIQUE&lt;br&gt;email_verified_at : TIMESTAMP NULL&lt;br&gt;password : VARCHAR(255) NOT NULL&lt;br&gt;timezone : VARCHAR(64) DEFAULT &apos;Asia/Jakarta&apos;&lt;br&gt;locale : VARCHAR(10) DEFAULT &apos;id&apos;&lt;br&gt;remember_token : VARCHAR(100) NULL&lt;br&gt;created_at, updated_at : TIMESTAMP NULL" style="text;html=1;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;lineHeight=1.45;" vertex="1" parent="tbl_users">
+          <mxGeometry y="32" width="350" height="204" as="geometry" />
+        </mxCell>
+
+        <!-- Tabel: personal_access_tokens -->
+        <mxCell id="tbl_tokens" value="&lt;b&gt;personal_access_tokens&lt;/b&gt; (Sanctum)" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#f1f5f9;strokeColor=#475569;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="60" y="425" width="350" height="225" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_tokens_cols" value="&lt;b&gt;[PK]&lt;/b&gt; id : BIGINT UNSIGNED (AI)&lt;br&gt;&lt;b&gt;[IDX]&lt;/b&gt; tokenable_type : VARCHAR(255) NOT NULL&lt;br&gt;&lt;b&gt;[IDX]&lt;/b&gt; tokenable_id : BIGINT UNSIGNED (User ID)&lt;br&gt;name : VARCHAR(255) NOT NULL&lt;br&gt;&lt;b&gt;[UQ]&lt;/b&gt; token : VARCHAR(64) NOT NULL UNIQUE&lt;br&gt;abilities : TEXT NULL&lt;br&gt;last_used_at, expires_at : TIMESTAMP NULL&lt;br&gt;created_at, updated_at : TIMESTAMP NULL" style="text;html=1;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;lineHeight=1.45;" vertex="1" parent="tbl_tokens">
+          <mxGeometry y="32" width="350" height="193" as="geometry" />
+        </mxCell>
+
+        <!-- Tabel: habits -->
+        <mxCell id="tbl_habits" value="&lt;b&gt;habits&lt;/b&gt;" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#dcfce7;strokeColor=#15803d;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="515" y="90" width="365" height="292" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_habits_cols" value="&lt;b&gt;[PK]&lt;/b&gt; id : BIGINT UNSIGNED (AI)&lt;br&gt;&lt;b&gt;[FK, IDX]&lt;/b&gt; user_id : BIGINT UNSIGNED → users.id&lt;br&gt;name : VARCHAR(120) NOT NULL&lt;br&gt;description : TEXT NULL&lt;br&gt;category : VARCHAR(50) DEFAULT &apos;general&apos;&lt;br&gt;icon : VARCHAR(50) DEFAULT &apos;sparkles&apos;&lt;br&gt;color : VARCHAR(20) DEFAULT &apos;blue&apos;&lt;br&gt;frequency_type : ENUM(&apos;daily&apos;,&apos;specific_days&apos;,&apos;weekly_target&apos;)&lt;br&gt;target_per_week : TINYINT UNSIGNED NULL&lt;br&gt;&lt;b&gt;[IDX]&lt;/b&gt; archived_at : TIMESTAMP NULL&lt;br&gt;created_at, updated_at : TIMESTAMP NULL&lt;br&gt;&lt;span style=&quot;color:#15803d;&quot;&gt;• INDEX (user_id, archived_at) | ON DELETE CASCADE&lt;/span&gt;" style="text;html=1;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;lineHeight=1.45;" vertex="1" parent="tbl_habits">
+          <mxGeometry y="32" width="365" height="260" as="geometry" />
+        </mxCell>
+
+        <!-- Tabel: habit_schedules (1NF Atomik) -->
+        <mxCell id="tbl_schedules" value="&lt;b&gt;habit_schedules&lt;/b&gt; (1NF Atomik)" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#ede9fe;strokeColor=#6d28d9;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="985" y="90" width="320" height="145" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_schedules_cols" value="&lt;b&gt;[PK]&lt;/b&gt; id : BIGINT UNSIGNED (AI)&lt;br&gt;&lt;b&gt;[FK, UQ]&lt;/b&gt; habit_id : BIGINT UNSIGNED → habits.id&lt;br&gt;&lt;b&gt;[UQ]&lt;/b&gt; day_of_week : TINYINT UNSIGNED (1..7)&lt;br&gt;&lt;span style=&quot;color:#6d28d9;&quot;&gt;• UNIQUE (habit_id, day_of_week)&lt;br&gt;• ON DELETE CASCADE&lt;/span&gt;" style="text;html=1;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;lineHeight=1.45;" vertex="1" parent="tbl_schedules">
+          <mxGeometry y="32" width="320" height="113" as="geometry" />
+        </mxCell>
+
+        <!-- Tabel: habit_logs (3NF) -->
+        <mxCell id="tbl_logs" value="&lt;b&gt;habit_logs&lt;/b&gt; (3NF)" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#fef3c7;strokeColor=#b45309;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="985" y="285" width="320" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_logs_cols" value="&lt;b&gt;[PK]&lt;/b&gt; id : BIGINT UNSIGNED (AI)&lt;br&gt;&lt;b&gt;[FK, UQ]&lt;/b&gt; habit_id : BIGINT UNSIGNED → habits.id&lt;br&gt;&lt;b&gt;[UQ, IDX]&lt;/b&gt; completed_date : DATE NOT NULL&lt;br&gt;note : VARCHAR(255) NULL&lt;br&gt;created_at, updated_at : TIMESTAMP NULL&lt;br&gt;&lt;span style=&quot;color:#b45309;&quot;&gt;• UNIQUE (habit_id, completed_date)&lt;br&gt;• ON DELETE CASCADE (tanpa user_id redundan)&lt;/span&gt;" style="text;html=1;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;lineHeight=1.45;" vertex="1" parent="tbl_logs">
+          <mxGeometry y="32" width="320" height="158" as="geometry" />
+        </mxCell>
+
+        <!-- Relasi Crow's Foot -->
+        <mxCell id="rel_u_h" value="1 : N (memiliki)" style="endArrow=ERzeroToMany;startArrow=ERmandOne;html=1;strokeWidth=1.6;strokeColor=#1e293b;exitX=1;exitY=0.45;entryX=0;entryY=0.37;" edge="1" parent="1" source="tbl_users" target="tbl_habits">
+          <mxGeometry y="-16" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="rel_u_t" value="1 : N (polymorphic token)" style="endArrow=ERzeroToMany;startArrow=ERmandOne;dashed=1;html=1;strokeWidth=1.4;strokeColor=#475569;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="tbl_users" target="tbl_tokens">
+          <mxGeometry x="-0.05" y="14" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="rel_h_s" value="1 : N (jadwal hari)" style="endArrow=ERzeroToMany;startArrow=ERmandOne;html=1;strokeWidth=1.6;strokeColor=#6d28d9;exitX=1;exitY=0.25;entryX=0;entryY=0.5;" edge="1" parent="1" source="tbl_habits" target="tbl_schedules">
+          <mxGeometry y="-16" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="rel_h_l" value="1 : N (check-in)" style="endArrow=ERzeroToMany;startArrow=ERmandOne;html=1;strokeWidth=1.6;strokeColor=#b45309;edgeStyle=orthogonalEdgeStyle;rounded=1;exitX=1;exitY=0.82;entryX=0;entryY=0.5;" edge="1" parent="1" source="tbl_habits" target="tbl_logs">
+          <mxGeometry y="-16" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Kotak Catatan Normalisasi (Basis Data 01) -->
+        <mxCell id="erd_notes" value="&lt;b&gt;Kepatuhan Normalisasi &amp;amp; Integritas (Basis Data 01)&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left;font-size:11px;line-height:1.55;&quot;&gt;&lt;b&gt;1. Bentuk Normal Pertama (1NF):&lt;/b&gt; Seluruh atribut bernilai atomik. Hari target (&lt;code&gt;specific_days&lt;/code&gt;) tidak disimpan sebagai array/daftar teks di &lt;code&gt;habits&lt;/code&gt;, melainkan dipisah ke tabel anak &lt;code&gt;habit_schedules&lt;/code&gt;.&lt;br&gt;&lt;b&gt;2. Bentuk Normal Kedua (2NF):&lt;/b&gt; Setiap tabel memakai Primary Key tunggal (&lt;code&gt;id&lt;/code&gt;) sehingga tidak ada dependensi parsial pada atribut non-kunci.&lt;br&gt;&lt;b&gt;3. Bentuk Normal Ketiga (3NF):&lt;/b&gt; Bebas dependensi transitif. Tabel &lt;code&gt;habit_logs&lt;/code&gt; tidak menduplikasi &lt;code&gt;user_id&lt;/code&gt; karena pemilik log sudah ditentukan secara fungsional melalui &lt;code&gt;habit_id → habits.user_id&lt;/code&gt;.&lt;br&gt;&lt;b&gt;4. Integritas Referensial &amp;amp; Unik:&lt;/b&gt; Seluruh Foreign Key memakai &lt;code&gt;ON DELETE CASCADE&lt;/code&gt; (anti-orphan), dan kombinasi &lt;code&gt;(habit_id, completed_date)&lt;/code&gt; serta &lt;code&gt;(habit_id, day_of_week)&lt;/code&gt; dikunci &lt;code&gt;UNIQUE&lt;/code&gt;.&lt;/div&gt;" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;verticalAlign=top;align=center;spacingTop=12;spacingLeft=16;spacingRight=16;spacingBottom=12;fillColor=#f8fafc;strokeColor=#94a3b8;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="515" y="515" width="790" height="175" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
