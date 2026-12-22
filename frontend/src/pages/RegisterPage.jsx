@@ -45,154 +45,182 @@ export function RegisterPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center px-4 py-8">
-      <div className="w-full max-w-md">
-        <div className="text-center mb-6">
-          <h1 className="text-2xl font-bold tracking-tight text-blue-600">{t('app.name')}</h1>
-          <p className="text-sm text-slate-600 mt-1">{t('app.tagline')}</p>
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--ink)] grid lg:grid-cols-12">
+      {/* Left Studio Panel (Desktop) */}
+      <aside className="hidden lg:flex lg:col-span-5 flex-col justify-between bg-[oklch(0.22_0.045_258)] text-white p-10">
+        <div className="flex items-center gap-2.5">
+          <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--accent)] text-white text-sm font-bold">
+            Df
+          </span>
+          <span className="text-lg font-bold tracking-tight">{t('app.name')}</span>
         </div>
 
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
-          <h2 className="text-xl font-semibold text-slate-900">{t('auth.registerTitle')}</h2>
-          <p className="text-sm text-slate-500 mt-1 mb-6">{t('auth.registerSubtitle')}</p>
+        <div className="max-w-sm space-y-4">
+          <h1 className="text-3xl font-bold tracking-tight leading-snug">
+            Mulai dari satu kebiasaan kecil yang realistis setiap hari.
+          </h1>
+          <p className="text-sm text-slate-300 leading-relaxed">
+            Atur jadwal harian, hari tertentu, atau target mingguan sesuai ritmemu sendiri. Data tersimpan terpisah dan aman per akun.
+          </p>
+        </div>
 
-          {generalError && (
-            <div
-              role="alert"
-              className="mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
-            >
-              {generalError}
-            </div>
-          )}
+        <p className="text-xs text-slate-400">
+          Mendukung zona waktu lokal dan preferensi bahasa.
+        </p>
+      </aside>
 
-          <form onSubmit={handleSubmit} className="space-y-4" noValidate>
-            <div>
-              <label htmlFor="reg-name" className="block text-sm font-medium text-slate-700 mb-1.5">
-                {t('auth.nameLabel')}
-              </label>
-              <input
-                id="reg-name"
-                type="text"
-                autoComplete="name"
-                required
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder={t('auth.namePlaceholder')}
-                aria-invalid={Boolean(fieldErrors.name)}
-                aria-describedby={fieldErrors.name ? 'reg-name-error' : undefined}
-                className={`w-full rounded-xl border px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition-colors min-h-[44px] ${
-                  fieldErrors.name
-                    ? 'border-red-500 bg-red-50/40 focus:border-red-600'
-                    : 'border-slate-300 bg-white focus:border-blue-600'
-                }`}
-              />
-              {fieldErrors.name && (
-                <p id="reg-name-error" className="mt-1.5 text-xs font-medium text-red-600">
-                  {fieldErrors.name[0]}
-                </p>
-              )}
-            </div>
+      {/* Right Register Form */}
+      <main className="lg:col-span-7 flex flex-col items-center justify-center px-4 py-10 sm:px-8">
+        <div className="w-full max-w-md">
+          <div className="lg:hidden flex items-center gap-2.5 mb-8">
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--accent)] text-white text-sm font-bold">
+              Df
+            </span>
+            <span className="text-lg font-bold tracking-tight">{t('app.name')}</span>
+          </div>
 
-            <div>
-              <label htmlFor="reg-email" className="block text-sm font-medium text-slate-700 mb-1.5">
-                {t('auth.emailLabel')}
-              </label>
-              <input
-                id="reg-email"
-                type="email"
-                autoComplete="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder={t('auth.emailPlaceholder')}
-                aria-invalid={Boolean(fieldErrors.email)}
-                aria-describedby={fieldErrors.email ? 'reg-email-error' : undefined}
-                className={`w-full rounded-xl border px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition-colors min-h-[44px] ${
-                  fieldErrors.email
-                    ? 'border-red-500 bg-red-50/40 focus:border-red-600'
-                    : 'border-slate-300 bg-white focus:border-blue-600'
-                }`}
-              />
-              {fieldErrors.email && (
-                <p id="reg-email-error" className="mt-1.5 text-xs font-medium text-red-600">
-                  {fieldErrors.email[0]}
-                </p>
-              )}
-            </div>
+          <div className="bg-[var(--surface)] rounded-xl border border-[var(--border)] p-6 sm:p-8">
+            <h2 className="text-xl font-bold tracking-tight text-[var(--ink)]">{t('auth.registerTitle')}</h2>
+            <p className="text-sm text-[var(--ink-muted)] mt-1 mb-6">{t('auth.registerSubtitle')}</p>
 
-            <div>
-              <label htmlFor="reg-password" className="block text-sm font-medium text-slate-700 mb-1.5">
-                {t('auth.passwordLabel')}
-              </label>
-              <div className="relative">
+            {generalError && (
+              <div
+                role="alert"
+                className="mb-5 rounded-lg border border-[var(--danger)]/30 bg-[var(--danger-soft)] px-3.5 py-2.5 text-sm text-[var(--danger)]"
+              >
+                {generalError}
+              </div>
+            )}
+
+            <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+              <div>
+                <label htmlFor="reg-name" className="block text-sm font-medium text-[var(--ink)] mb-1.5">
+                  {t('auth.nameLabel')}
+                </label>
                 <input
-                  id="reg-password"
+                  id="reg-name"
+                  type="text"
+                  autoComplete="name"
+                  required
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder={t('auth.namePlaceholder')}
+                  aria-invalid={Boolean(fieldErrors.name)}
+                  aria-describedby={fieldErrors.name ? 'reg-name-error' : undefined}
+                  className={`w-full rounded-lg border px-3.5 py-2.5 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)]/70 transition-colors min-h-[44px] ${
+                    fieldErrors.name
+                      ? 'border-[var(--danger)] bg-[var(--danger-soft)]/50'
+                      : 'border-[var(--border-strong)] bg-[var(--surface)] focus:border-[var(--accent)]'
+                  }`}
+                />
+                {fieldErrors.name && (
+                  <p id="reg-name-error" className="mt-1.5 text-xs font-medium text-[var(--danger)]">
+                    {fieldErrors.name[0]}
+                  </p>
+                )}
+              </div>
+
+              <div>
+                <label htmlFor="reg-email" className="block text-sm font-medium text-[var(--ink)] mb-1.5">
+                  {t('auth.emailLabel')}
+                </label>
+                <input
+                  id="reg-email"
+                  type="email"
+                  autoComplete="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder={t('auth.emailPlaceholder')}
+                  aria-invalid={Boolean(fieldErrors.email)}
+                  aria-describedby={fieldErrors.email ? 'reg-email-error' : undefined}
+                  className={`w-full rounded-lg border px-3.5 py-2.5 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)]/70 transition-colors min-h-[44px] ${
+                    fieldErrors.email
+                      ? 'border-[var(--danger)] bg-[var(--danger-soft)]/50'
+                      : 'border-[var(--border-strong)] bg-[var(--surface)] focus:border-[var(--accent)]'
+                  }`}
+                />
+                {fieldErrors.email && (
+                  <p id="reg-email-error" className="mt-1.5 text-xs font-medium text-[var(--danger)]">
+                    {fieldErrors.email[0]}
+                  </p>
+                )}
+              </div>
+
+              <div>
+                <label htmlFor="reg-password" className="block text-sm font-medium text-[var(--ink)] mb-1.5">
+                  {t('auth.passwordLabel')}
+                </label>
+                <div className="relative">
+                  <input
+                    id="reg-password"
+                    type={showPassword ? 'text' : 'password'}
+                    autoComplete="new-password"
+                    required
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder={t('auth.passwordPlaceholder')}
+                    aria-invalid={Boolean(fieldErrors.password)}
+                    aria-describedby={fieldErrors.password ? 'reg-password-error' : 'reg-password-hint'}
+                    className={`w-full rounded-lg border px-3.5 py-2.5 pr-24 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)]/70 transition-colors min-h-[44px] ${
+                      fieldErrors.password
+                        ? 'border-[var(--danger)] bg-[var(--danger-soft)]/50'
+                        : 'border-[var(--border-strong)] bg-[var(--surface)] focus:border-[var(--accent)]'
+                    }`}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((prev) => !prev)}
+                    className="btn-press absolute right-1.5 top-1/2 -translate-y-1/2 px-2.5 py-1.5 text-xs font-medium text-[var(--ink-muted)] hover:text-[var(--ink)] rounded-md cursor-pointer"
+                  >
+                    {showPassword ? t('auth.hidePassword') : t('auth.showPassword')}
+                  </button>
+                </div>
+                {fieldErrors.password ? (
+                  <p id="reg-password-error" className="mt-1.5 text-xs font-medium text-[var(--danger)]">
+                    {fieldErrors.password[0]}
+                  </p>
+                ) : (
+                  <p id="reg-password-hint" className="mt-1.5 text-xs text-[var(--ink-muted)]">
+                    {t('auth.passwordHint')}
+                  </p>
+                )}
+              </div>
+
+              <div>
+                <label htmlFor="reg-password-confirm" className="block text-sm font-medium text-[var(--ink)] mb-1.5">
+                  {t('auth.passwordConfirmLabel')}
+                </label>
+                <input
+                  id="reg-password-confirm"
                   type={showPassword ? 'text' : 'password'}
                   autoComplete="new-password"
                   required
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder={t('auth.passwordPlaceholder')}
-                  aria-invalid={Boolean(fieldErrors.password)}
-                  aria-describedby={fieldErrors.password ? 'reg-password-error' : 'reg-password-hint'}
-                  className={`w-full rounded-xl border px-3.5 py-2.5 pr-24 text-sm text-slate-900 placeholder:text-slate-400 transition-colors min-h-[44px] ${
-                    fieldErrors.password
-                      ? 'border-red-500 bg-red-50/40 focus:border-red-600'
-                      : 'border-slate-300 bg-white focus:border-blue-600'
-                  }`}
+                  value={passwordConfirmation}
+                  onChange={(e) => setPasswordConfirmation(e.target.value)}
+                  placeholder={t('auth.passwordConfirmPlaceholder')}
+                  className="w-full rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 py-2.5 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)]/70 focus:border-[var(--accent)] transition-colors min-h-[44px]"
                 />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword((prev) => !prev)}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 px-2.5 py-1 text-xs font-medium text-slate-600 hover:text-slate-900 rounded-lg cursor-pointer"
-                >
-                  {showPassword ? t('auth.hidePassword') : t('auth.showPassword')}
-                </button>
               </div>
-              {fieldErrors.password ? (
-                <p id="reg-password-error" className="mt-1.5 text-xs font-medium text-red-600">
-                  {fieldErrors.password[0]}
-                </p>
-              ) : (
-                <p id="reg-password-hint" className="mt-1.5 text-xs text-slate-500">
-                  {t('auth.passwordHint')}
-                </p>
-              )}
-            </div>
 
-            <div>
-              <label htmlFor="reg-password-confirm" className="block text-sm font-medium text-slate-700 mb-1.5">
-                {t('auth.passwordConfirmLabel')}
-              </label>
-              <input
-                id="reg-password-confirm"
-                type={showPassword ? 'text' : 'password'}
-                autoComplete="new-password"
-                required
-                value={passwordConfirmation}
-                onChange={(e) => setPasswordConfirmation(e.target.value)}
-                placeholder={t('auth.passwordConfirmPlaceholder')}
-                className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 transition-colors min-h-[44px]"
-              />
-            </div>
+              <button
+                type="submit"
+                disabled={submitting}
+                className="btn-press w-full rounded-lg bg-[var(--accent)] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[var(--accent-hover)] disabled:opacity-60 disabled:cursor-not-allowed min-h-[44px] cursor-pointer"
+              >
+                {submitting ? t('auth.registering') : t('auth.registerButton')}
+              </button>
+            </form>
 
-            <button
-              type="submit"
-              disabled={submitting}
-              className="w-full rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-60 disabled:cursor-not-allowed transition-colors min-h-[44px] cursor-pointer"
-            >
-              {submitting ? t('auth.registering') : t('auth.registerButton')}
-            </button>
-          </form>
-
-          <p className="mt-6 text-center text-sm text-slate-600">
-            {t('auth.hasAccount')}{' '}
-            <Link to="/login" className="font-semibold text-blue-600 hover:text-blue-700 underline-offset-4 hover:underline">
-              {t('auth.loginLink')}
-            </Link>
-          </p>
+            <p className="mt-6 text-center text-sm text-[var(--ink-muted)]">
+              {t('auth.hasAccount')}{' '}
+              <Link to="/login" className="font-semibold text-[var(--accent-ink)] hover:underline underline-offset-4">
+                {t('auth.loginLink')}
+              </Link>
+            </p>
+          </div>
         </div>
-      </div>
+      </main>
     </div>
   );
 }
