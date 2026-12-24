@@ -7,9 +7,9 @@ import {
   HabitDetailPagePlaceholder,
   HabitsPagePlaceholder,
   SettingsPagePlaceholder,
-  TodayPagePlaceholder,
 } from './pages/PlaceholderPages';
 import { RegisterPage } from './pages/RegisterPage';
+import { TodayPage } from './pages/TodayPage';
 
 export default function App() {
   return (
@@ -23,7 +23,7 @@ export default function App() {
 
           <Route element={<ProtectedRoute />}>
             <Route element={<AppShell />}>
-              <Route path="/today" element={<TodayPagePlaceholder />} />
+              <Route path="/today" element={<TodayPage />} />
               <Route path="/habits" element={<HabitsPagePlaceholder />} />
               <Route path="/habits/:id" element={<HabitDetailPagePlaceholder />} />
               <Route path="/settings" element={<SettingsPagePlaceholder />} />
