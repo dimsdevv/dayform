@@ -168,7 +168,7 @@ export function HabitDetailPage() {
           </p>
         </div>
 
-        <div className="grid grid-cols-7 gap-2">
+        <div className="grid grid-cols-4 sm:grid-cols-7 gap-2">
           {stats.history_7_days.map((day) => {
             const busy = togglingDate === day.date;
             return (
