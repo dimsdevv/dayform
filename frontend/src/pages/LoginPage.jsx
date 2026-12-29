@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AuthFrame } from '../components/AuthFrame';
 import { useAuth } from '../context/AuthContext';
-import { ApiError } from '../lib/api';
+import { ApiError, apiRequest } from '../lib/api';
 
 export function LoginPage() {
   const { login, t } = useAuth();
@@ -23,7 +23,9 @@ export function LoginPage() {
 
     try {
       await login({ email, password });
-      navigate('/today', { replace: true });
+      const existing = await apiRequest('/habits?status=all').catch(() => ({ habits: [] }));
+      const hasHabits = Array.isArray(existing.habits) && existing.habits.length > 0;
+      navigate(hasHabits ? '/today' : '/onboarding', { replace: true });
     } catch (err) {
       if (err instanceof ApiError) {
         setFieldErrors(err.errors || {});

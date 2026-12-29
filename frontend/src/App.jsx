@@ -5,6 +5,7 @@ import { AuthProvider } from './context/AuthContext';
 import { HabitDetailPage } from './pages/HabitDetailPage';
 import { HabitsPage } from './pages/HabitsPage';
 import { LoginPage } from './pages/LoginPage';
+import { OnboardingPage } from './pages/OnboardingPage';
 import { RegisterPage } from './pages/RegisterPage';
 import { SettingsPage } from './pages/SettingsPage';
 import { TodayPage } from './pages/TodayPage';
@@ -20,6 +21,7 @@ export default function App() {
           </Route>
 
           <Route element={<ProtectedRoute />}>
+            <Route path="/onboarding" element={<OnboardingPage />} />
             <Route element={<AppShell />}>
               <Route path="/today" element={<TodayPage />} />
               <Route path="/habits" element={<HabitsPage />} />

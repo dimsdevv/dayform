@@ -30,7 +30,7 @@ export function RegisterPage() {
         password,
         password_confirmation: passwordConfirmation,
       });
-      navigate('/today', { replace: true });
+      navigate('/onboarding', { replace: true });
     } catch (err) {
       if (err instanceof ApiError) {
         setFieldErrors(err.errors || {});
