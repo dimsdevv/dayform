@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
+import { AuthFrame } from '../components/AuthFrame';
 import { useAuth } from '../context/AuthContext';
 import { ApiError } from '../lib/api';
 
@@ -38,148 +39,104 @@ export function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] text-[var(--ink)] grid lg:grid-cols-12">
-      {/* Left Studio Panel (Desktop) */}
-      <aside className="hidden lg:flex lg:col-span-5 flex-col justify-between bg-[oklch(0.22_0.045_258)] text-white p-10">
-        <div className="flex items-center gap-2.5">
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--accent)] text-white text-sm font-bold">
-            Df
-          </span>
-          <span className="text-lg font-bold tracking-tight">{t('app.name')}</span>
+    <AuthFrame
+      mode="login"
+      title={t('auth.loginTitle')}
+      subtitle={t('auth.loginSubtitle')}
+    >
+      {generalError && (
+        <div
+          role="alert"
+          className="mb-4 rounded-xl border border-[var(--danger)]/30 bg-[var(--danger-soft)] px-3.5 py-2.5 text-sm text-[var(--danger)]"
+        >
+          {generalError}
         </div>
+      )}
 
-        <div className="max-w-sm space-y-6">
-          <h1 className="text-3xl font-bold tracking-tight leading-snug">
-            Catat kebiasaan harian dalam satu ketuk, tanpa rasa bersalah.
-          </h1>
-          <div className="rounded-xl border border-white/15 bg-white/5 p-4 space-y-3">
-            <div className="flex items-center justify-between text-xs text-slate-300">
-              <span>Hari Ini</span>
-              <span className="font-tabular">2 / 3 selesai</span>
-            </div>
-            <div className="space-y-2 text-sm">
-              <div className="flex items-center justify-between rounded-lg bg-white/10 px-3 py-2">
-                <span>Baca buku 15 menit</span>
-                <span className="font-tabular text-xs text-emerald-300">5 hari</span>
-              </div>
-              <div className="flex items-center justify-between rounded-lg bg-white/5 px-3 py-2 text-slate-300">
-                <span>Olahraga ringan</span>
-                <span className="font-tabular text-xs">3x / minggu</span>
-              </div>
-            </div>
+      <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+        <div>
+          <label htmlFor="login-email" className="sr-only">
+            {t('auth.emailLabel')}
+          </label>
+          <div
+            className={`flex items-center gap-3 rounded-full border px-4 min-h-[48px] transition-colors ${
+              fieldErrors.email
+                ? 'border-[var(--danger)] bg-[var(--danger-soft)]/40'
+                : 'border-[var(--border-strong)] bg-[var(--surface)] focus-within:border-[var(--accent)]'
+            }`}
+          >
+            <svg className="w-[18px] h-[18px] shrink-0 text-[var(--accent)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8} aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
+            </svg>
+            <input
+              id="login-email"
+              type="email"
+              autoComplete="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder={t('auth.emailPlaceholder')}
+              aria-invalid={Boolean(fieldErrors.email)}
+              aria-describedby={fieldErrors.email ? 'login-email-error' : undefined}
+              className="w-full bg-transparent py-2.5 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)]/75 focus:outline-none"
+            />
           </div>
-        </div>
-
-        <p className="text-xs text-slate-400">
-          Fokus pada jadwal hari ini, fleksibel backfill hingga 7 hari ke belakang.
-        </p>
-      </aside>
-
-      {/* Right Auth Form */}
-      <main className="lg:col-span-7 flex flex-col items-center justify-center px-4 py-10 sm:px-8">
-        <div className="w-full max-w-md">
-          <div className="lg:hidden flex items-center gap-2.5 mb-8">
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--accent)] text-white text-sm font-bold">
-              Df
-            </span>
-            <span className="text-lg font-bold tracking-tight">{t('app.name')}</span>
-          </div>
-
-          <div className="bg-[var(--surface)] rounded-xl border border-[var(--border)] p-6 sm:p-8">
-            <h2 className="text-xl font-bold tracking-tight text-[var(--ink)]">{t('auth.loginTitle')}</h2>
-            <p className="text-sm text-[var(--ink-muted)] mt-1 mb-6">{t('auth.loginSubtitle')}</p>
-
-            {generalError && (
-              <div
-                role="alert"
-                className="mb-5 rounded-lg border border-[var(--danger)]/30 bg-[var(--danger-soft)] px-3.5 py-2.5 text-sm text-[var(--danger)]"
-              >
-                {generalError}
-              </div>
-            )}
-
-            <form onSubmit={handleSubmit} className="space-y-4" noValidate>
-              <div>
-                <label htmlFor="login-email" className="block text-sm font-medium text-[var(--ink)] mb-1.5">
-                  {t('auth.emailLabel')}
-                </label>
-                <input
-                  id="login-email"
-                  type="email"
-                  autoComplete="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder={t('auth.emailPlaceholder')}
-                  aria-invalid={Boolean(fieldErrors.email)}
-                  aria-describedby={fieldErrors.email ? 'login-email-error' : undefined}
-                  className={`w-full rounded-lg border px-3.5 py-2.5 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)]/70 transition-colors min-h-[44px] ${
-                    fieldErrors.email
-                      ? 'border-[var(--danger)] bg-[var(--danger-soft)]/50'
-                      : 'border-[var(--border-strong)] bg-[var(--surface)] focus:border-[var(--accent)]'
-                  }`}
-                />
-                {fieldErrors.email && (
-                  <p id="login-email-error" className="mt-1.5 text-xs font-medium text-[var(--danger)]">
-                    {fieldErrors.email[0]}
-                  </p>
-                )}
-              </div>
-
-              <div>
-                <label htmlFor="login-password" className="block text-sm font-medium text-[var(--ink)] mb-1.5">
-                  {t('auth.passwordLabel')}
-                </label>
-                <div className="relative">
-                  <input
-                    id="login-password"
-                    type={showPassword ? 'text' : 'password'}
-                    autoComplete="current-password"
-                    required
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder={t('auth.passwordPlaceholder')}
-                    aria-invalid={Boolean(fieldErrors.password)}
-                    aria-describedby={fieldErrors.password ? 'login-password-error' : undefined}
-                    className={`w-full rounded-lg border px-3.5 py-2.5 pr-24 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)]/70 transition-colors min-h-[44px] ${
-                      fieldErrors.password
-                        ? 'border-[var(--danger)] bg-[var(--danger-soft)]/50'
-                        : 'border-[var(--border-strong)] bg-[var(--surface)] focus:border-[var(--accent)]'
-                    }`}
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword((prev) => !prev)}
-                    className="btn-press absolute right-1.5 top-1/2 -translate-y-1/2 px-2.5 py-1.5 text-xs font-medium text-[var(--ink-muted)] hover:text-[var(--ink)] rounded-md cursor-pointer"
-                  >
-                    {showPassword ? t('auth.hidePassword') : t('auth.showPassword')}
-                  </button>
-                </div>
-                {fieldErrors.password && (
-                  <p id="login-password-error" className="mt-1.5 text-xs font-medium text-[var(--danger)]">
-                    {fieldErrors.password[0]}
-                  </p>
-                )}
-              </div>
-
-              <button
-                type="submit"
-                disabled={submitting}
-                className="btn-press w-full rounded-lg bg-[var(--accent)] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[var(--accent-hover)] disabled:opacity-60 disabled:cursor-not-allowed min-h-[44px] cursor-pointer"
-              >
-                {submitting ? t('auth.loggingIn') : t('auth.loginButton')}
-              </button>
-            </form>
-
-            <p className="mt-6 text-center text-sm text-[var(--ink-muted)]">
-              {t('auth.noAccount')}{' '}
-              <Link to="/register" className="font-semibold text-[var(--accent-ink)] hover:underline underline-offset-4">
-                {t('auth.registerLink')}
-              </Link>
+          {fieldErrors.email && (
+            <p id="login-email-error" className="mt-1.5 px-3 text-xs font-medium text-[var(--danger)]">
+              {fieldErrors.email[0]}
             </p>
-          </div>
+          )}
         </div>
-      </main>
-    </div>
+
+        <div>
+          <label htmlFor="login-password" className="sr-only">
+            {t('auth.passwordLabel')}
+          </label>
+          <div
+            className={`flex items-center gap-3 rounded-full border px-4 min-h-[48px] transition-colors ${
+              fieldErrors.password
+                ? 'border-[var(--danger)] bg-[var(--danger-soft)]/40'
+                : 'border-[var(--border-strong)] bg-[var(--surface)] focus-within:border-[var(--accent)]'
+            }`}
+          >
+            <svg className="w-[18px] h-[18px] shrink-0 text-[var(--accent)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8} aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" />
+            </svg>
+            <input
+              id="login-password"
+              type={showPassword ? 'text' : 'password'}
+              autoComplete="current-password"
+              required
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder={t('auth.passwordLabel')}
+              aria-invalid={Boolean(fieldErrors.password)}
+              aria-describedby={fieldErrors.password ? 'login-password-error' : undefined}
+              className="w-full bg-transparent py-2.5 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)]/75 focus:outline-none"
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword((prev) => !prev)}
+              className="btn-press shrink-0 px-2 py-1 text-xs font-medium text-[var(--ink-muted)] hover:text-[var(--ink)] rounded-full cursor-pointer"
+            >
+              {showPassword ? t('auth.hidePassword') : t('auth.showPassword')}
+            </button>
+          </div>
+          {fieldErrors.password && (
+            <p id="login-password-error" className="mt-1.5 px-3 text-xs font-medium text-[var(--danger)]">
+              {fieldErrors.password[0]}
+            </p>
+          )}
+        </div>
+
+        <button
+          type="submit"
+          disabled={submitting}
+          className="btn-press mt-2 w-full rounded-full bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-white hover:bg-[var(--accent-hover)] disabled:opacity-60 disabled:cursor-not-allowed min-h-[48px] cursor-pointer"
+        >
+          {submitting ? t('auth.loggingIn') : t('auth.loginButton')}
+        </button>
+      </form>
+    </AuthFrame>
   );
 }
