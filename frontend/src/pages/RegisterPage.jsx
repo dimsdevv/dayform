@@ -1,12 +1,10 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { AuthFrame } from '../components/AuthFrame';
 import { useAuth } from '../context/AuthContext';
 import { ApiError } from '../lib/api';
 
 export function RegisterPage() {
   const { register, t } = useAuth();
-  const navigate = useNavigate();
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -30,7 +28,6 @@ export function RegisterPage() {
         password,
         password_confirmation: passwordConfirmation,
       });
-      navigate('/onboarding', { replace: true });
     } catch (err) {
       if (err instanceof ApiError) {
         setFieldErrors(err.errors || {});

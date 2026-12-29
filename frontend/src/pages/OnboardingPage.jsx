@@ -24,7 +24,7 @@ const TIMEZONES = [
 ];
 
 export function OnboardingPage() {
-  const { user, setUser, locale, t } = useAuth();
+  const { user, setUser, setNeedsOnboarding, locale, t } = useAuth();
   const navigate = useNavigate();
 
   const [step, setStep] = useState(1);
@@ -46,6 +46,7 @@ export function OnboardingPage() {
     if (step > 1) {
       setStep((s) => s - 1);
     } else {
+      setNeedsOnboarding(false);
       navigate('/today', { replace: true });
     }
   }
@@ -104,6 +105,7 @@ export function OnboardingPage() {
         )
       );
 
+      setNeedsOnboarding(false);
       navigate('/today', { replace: true });
     } catch (err) {
       setError(err instanceof ApiError ? err.message : t('app.networkError'));
@@ -146,7 +148,10 @@ export function OnboardingPage() {
 
           <button
             type="button"
-            onClick={() => navigate('/today', { replace: true })}
+            onClick={() => {
+              setNeedsOnboarding(false);
+              navigate('/today', { replace: true });
+            }}
             className="btn-press px-3 py-1.5 rounded-full text-xs font-semibold text-[var(--ink-muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-subtle)] cursor-pointer"
           >
             {t('onboarding.skip')}

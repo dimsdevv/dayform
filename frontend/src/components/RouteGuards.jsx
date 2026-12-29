@@ -30,14 +30,14 @@ export function ProtectedRoute() {
 }
 
 export function GuestRoute() {
-  const { user, loading, t } = useAuth();
+  const { user, loading, needsOnboarding, t } = useAuth();
 
   if (loading) {
     return <FullScreenLoader label={t('app.loading')} />;
   }
 
   if (user) {
-    return <Navigate to="/today" replace />;
+    return <Navigate to={needsOnboarding ? '/onboarding' : '/today'} replace />;
   }
 
   return <Outlet />;

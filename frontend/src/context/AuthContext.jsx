@@ -11,11 +11,13 @@ const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
+  const [needsOnboarding, setNeedsOnboarding] = useState(false);
   const [loading, setLoading] = useState(() => Boolean(getStoredToken()));
 
   const clearSession = useCallback(() => {
     setStoredToken(null);
     setUser(null);
+    setNeedsOnboarding(false);
   }, []);
 
   useEffect(() => {
@@ -58,6 +60,9 @@ export function AuthProvider({ children }) {
       body: credentials,
     });
     setStoredToken(data.token);
+    const existing = await apiRequest('/habits?status=all').catch(() => ({ habits: [] }));
+    const hasHabits = Array.isArray(existing.habits) && existing.habits.length > 0;
+    setNeedsOnboarding(!hasHabits);
     setUser(data.user);
     return data.user;
   }, []);
@@ -73,6 +78,7 @@ export function AuthProvider({ children }) {
       },
     });
     setStoredToken(data.token);
+    setNeedsOnboarding(true);
     setUser(data.user);
     return data.user;
   }, []);
@@ -94,6 +100,8 @@ export function AuthProvider({ children }) {
     () => ({
       user,
       loading,
+      needsOnboarding,
+      setNeedsOnboarding,
       locale,
       t,
       login,
@@ -101,7 +109,7 @@ export function AuthProvider({ children }) {
       logout,
       setUser,
     }),
-    [user, loading, locale, t, login, register, logout]
+    [user, loading, needsOnboarding, locale, t, login, register, logout]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
