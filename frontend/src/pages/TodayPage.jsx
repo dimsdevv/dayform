@@ -34,7 +34,7 @@ function TodaySkeleton() {
 }
 
 export function TodayPage() {
-  const { locale, t } = useAuth();
+  const { user, locale, t } = useAuth();
 
   const [todayData, setTodayData] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -127,10 +127,42 @@ export function TodayPage() {
   const completedHabits = habits.filter((h) => h.is_completed_today);
   const summary = todayData?.summary ?? { total: 0, completed: 0, percentage: 0 };
 
+  const firstName = (user?.name || 'Teman').split(' ')[0];
+  const userInitial = firstName.charAt(0).toUpperCase();
+
+  // Data real 7 hari terakhir untuk strip & grafik batang mobile (diambil dari history_7_days)
+  const sevenDayBars = (() => {
+    const sampleHistory = habits[0]?.stats?.history_7_days;
+    if (!sampleHistory || sampleHistory.length === 0) return [];
+
+    return sampleHistory.map((dayMeta, idx) => {
+      let scheduled = 0;
+      let done = 0;
+      for (const entry of habits) {
+        const d = entry.stats?.history_7_days?.[idx];
+        if (d?.is_scheduled) scheduled += 1;
+        if (d?.is_completed) done += 1;
+      }
+      const ratio = scheduled > 0 ? Math.round((done / scheduled) * 100) : 0;
+      return {
+        date: dayMeta.date,
+        dayOfWeek: dayMeta.day_of_week,
+        isToday: dayMeta.is_today,
+        done,
+        ratio,
+      };
+    });
+  })();
+
+  const maxBestStreak = habits.reduce(
+    (max, entry) => Math.max(max, entry.stats?.best_streak ?? 0),
+    0
+  );
+
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      {/* Desktop Header (tidak diubah) */}
+      <div className="hidden md:flex md:items-center md:justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-[var(--ink)]">
             {t('today.title')}
@@ -156,6 +188,48 @@ export function TodayPage() {
           <span>{t('today.addHabit')}</span>
         </button>
       </div>
+
+      {/* Mobile Top Greeting & Add Button (referensi trends-home.png) */}
+      <div className="md:hidden flex items-center justify-between gap-3">
+        <div className="flex items-center gap-3 min-w-0">
+          <span className="h-10 w-10 shrink-0 rounded-full bg-[oklch(0.17_0.032_255)] text-white text-sm font-bold flex items-center justify-center">
+            {userInitial}
+          </span>
+          <div className="min-w-0">
+            {todayData && (
+              <p className="text-xs text-[var(--ink-muted)] truncate">
+                {formatReadableDate(todayData.date, locale)}
+              </p>
+            )}
+            <p className="text-sm font-bold text-[var(--ink)] truncate">
+              {locale === 'en' ? `Hello, ${firstName}` : `Halo, ${firstName}`}
+            </p>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => {
+            setEditingHabit(null);
+            setModalOpen(true);
+          }}
+          aria-label={t('today.addHabit')}
+          className="btn-press h-11 w-11 shrink-0 rounded-full bg-[var(--surface)] border border-[var(--border)] text-[var(--ink)] flex items-center justify-center cursor-pointer"
+        >
+          <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2} aria-hidden="true">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+          </svg>
+        </button>
+      </div>
+
+      {/* Mobile Editorial Headline */}
+      <h1 className="md:hidden text-[28px] font-bold tracking-tight leading-[1.15] text-[oklch(0.17_0.032_255)]">
+        {locale === 'en' ? (
+          <>Your week,<br />in small wins.</>
+        ) : (
+          <>Minggumu,<br />dalam langkah kecil.</>
+        )}
+      </h1>
 
       {loading && <TodaySkeleton />}
 
@@ -196,8 +270,134 @@ export function TodayPage() {
 
       {!loading && !error && habits.length > 0 && (
         <>
-          {/* Progress Summary Card */}
-          <section className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
+          {/* Mobile Trends-Home Overview (hanya di mobile, selaras warna Login/Register) */}
+          <div className="md:hidden space-y-4">
+            {/* 7-Day Pill Strip */}
+            <div className="grid grid-cols-7 gap-1.5" aria-label="Ringkasan 7 Hari">
+              {sevenDayBars.map((bar) => (
+                <div
+                  key={bar.date}
+                  className={`rounded-2xl py-2.5 px-1 flex flex-col items-center justify-center gap-1 border ${
+                    bar.isToday
+                      ? 'bg-[oklch(0.17_0.032_255)] border-[oklch(0.17_0.032_255)] text-white'
+                      : bar.done > 0
+                        ? 'bg-[var(--accent-soft)] border-[var(--accent)]/20 text-[var(--ink)]'
+                        : 'bg-[var(--surface)] border-[var(--border)] text-[var(--ink-muted)]'
+                  }`}
+                >
+                  <span className="text-[10px] font-semibold uppercase">
+                    {t(`daysShort.${bar.dayOfWeek}`).charAt(0)}
+                  </span>
+                  <span className="text-xs font-bold font-tabular">
+                    {bar.done > 0 ? bar.done : '—'}
+                  </span>
+                </div>
+              ))}
+            </div>
+
+            {/* Consistency Pill-Bar Chart Card */}
+            <section className="rounded-[22px] border border-[var(--border)] bg-[var(--surface)] p-5">
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
+                    {locale === 'en' ? 'CONSISTENCY' : 'KONSISTENSI HARI INI'}
+                  </span>
+                  <div className="mt-1 flex items-center gap-2.5">
+                    <span className="text-3xl font-bold tracking-tight text-[oklch(0.17_0.032_255)] font-tabular">
+                      {summary.percentage}%
+                    </span>
+                    <span className="rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 text-xs font-semibold text-[var(--accent-ink)] font-tabular">
+                      {summary.completed}/{summary.total}
+                    </span>
+                  </div>
+                </div>
+
+                <Link
+                  to="/habits"
+                  aria-label={t('nav.habits')}
+                  className="btn-press h-10 w-10 rounded-full bg-[oklch(0.17_0.032_255)] text-white flex items-center justify-center shrink-0"
+                >
+                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2} aria-hidden="true">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25" />
+                  </svg>
+                </Link>
+              </div>
+
+              <div className="mt-6 grid grid-cols-5 gap-2.5 items-end h-28">
+                {sevenDayBars.slice(-5).map((bar) => {
+                  const barHeight = Math.max(22, Math.round((bar.ratio / 100) * 88));
+                  return (
+                    <div key={bar.date} className="flex flex-col items-center justify-end gap-2 h-full">
+                      <div
+                        className={`w-full max-w-[44px] rounded-full transition-[height] duration-300 ease-out ${
+                          bar.isToday
+                            ? 'bg-[oklch(0.17_0.032_255)]'
+                            : bar.ratio >= 60
+                              ? 'bg-[var(--accent)]'
+                              : 'bg-[var(--accent-soft)]'
+                        }`}
+                        style={{ height: `${barHeight}px` }}
+                      />
+                      <span className="text-[11px] font-medium text-[var(--ink-muted)]">
+                        {t(`daysShort.${bar.dayOfWeek}`)}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+
+            {/* Signals 2-Column Cards */}
+            <div className="space-y-2.5">
+              <div className="flex items-center justify-between">
+                <h2 className="text-sm font-bold text-[oklch(0.17_0.032_255)]">
+                  {locale === 'en' ? 'Signals' : 'Ringkasan'}
+                </h2>
+                <Link to="/habits" className="text-xs font-medium text-[var(--ink-muted)] hover:text-[var(--ink)]">
+                  {locale === 'en' ? 'See all' : 'Lihat semua'}
+                </Link>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div className="rounded-[20px] bg-[var(--accent-soft)]/80 border border-[var(--accent)]/15 p-4">
+                  <span className="inline-flex h-8 w-8 rounded-full bg-[var(--surface)] text-[var(--accent)] items-center justify-center mb-3">
+                    <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                    </svg>
+                  </span>
+                  <p className="text-xs text-[var(--ink-muted)]">
+                    {locale === 'en' ? 'Done today' : 'Selesai hari ini'}
+                  </p>
+                  <p className="text-lg font-bold text-[oklch(0.17_0.032_255)] font-tabular mt-0.5">
+                    {summary.completed} / {summary.total}
+                  </p>
+                  <p className="text-[11px] text-[var(--ink-muted)] mt-0.5">
+                    {locale === 'en' ? 'Daily focus' : 'Jadwal aktif'}
+                  </p>
+                </div>
+
+                <div className="rounded-[20px] bg-[var(--surface)] border border-[var(--border)] p-4">
+                  <span className="inline-flex h-8 w-8 rounded-full bg-[var(--accent-soft)] text-[var(--accent)] items-center justify-center mb-3">
+                    <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M15.362 5.214A8.252 8.252 0 0 1 12 21 8.25 8.25 0 0 1 6.038 7.047 8.287 8.287 0 0 0 9 9.601a8.983 8.983 0 0 1 3.361-6.867 8.21 8.21 0 0 0 3 2.48Z" />
+                    </svg>
+                  </span>
+                  <p className="text-xs text-[var(--ink-muted)]">
+                    {locale === 'en' ? 'Best streak' : 'Streak terbaik'}
+                  </p>
+                  <p className="text-lg font-bold text-[oklch(0.17_0.032_255)] font-tabular mt-0.5">
+                    {maxBestStreak} {locale === 'en' ? 'days' : 'hari'}
+                  </p>
+                  <p className="text-[11px] text-[var(--ink-muted)] mt-0.5">
+                    {locale === 'en' ? 'Personal best' : 'Rekor aktif'}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Desktop Progress Summary Card (tidak diubah) */}
+          <section className="hidden md:block rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
             <div className="flex items-center justify-between gap-4 mb-2.5">
               <div>
                 <span className="text-xs font-semibold uppercase tracking-wide text-[var(--ink-muted)]">
