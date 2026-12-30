@@ -99,32 +99,41 @@ export function AppShell() {
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 md:pl-60 pb-20 md:pb-10">
+      <main className="flex-1 md:pl-60 pb-24 md:pb-10">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
           <Outlet />
         </div>
       </main>
 
-      {/* Mobile Bottom Navigation Bar */}
-      <nav
-        aria-label="Navigasi Bawah"
-        className="md:hidden fixed bottom-0 inset-x-0 z-20 bg-[var(--surface)] border-t border-[var(--border)] grid grid-cols-3"
-      >
-        {navItems.map((item) => (
-          <NavLink
-            key={item.to}
-            to={item.to}
-            className={({ isActive }) =>
-              `flex flex-col items-center justify-center gap-1 py-2 min-h-[56px] text-xs font-medium transition-colors ${
-                isActive ? 'text-[var(--accent)]' : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
-              }`
-            }
-          >
-            <NavIcon name={item.key} className="w-5 h-5" />
-            <span>{item.label}</span>
-          </NavLink>
-        ))}
-      </nav>
+      {/* Mobile Floating Pill Bottom Navigation (referensi trends-home.png) */}
+      <div className="md:hidden fixed bottom-4 inset-x-4 z-30 flex justify-center pointer-events-none">
+        <nav
+          aria-label="Navigasi Bawah"
+          className="pointer-events-auto inline-flex items-center gap-1.5 rounded-full bg-[var(--surface)] border border-[var(--border)] p-1.5 shadow-[0_8px_24px_rgba(15,23,42,0.08)]"
+        >
+          {navItems.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              aria-label={item.label}
+              className={({ isActive }) =>
+                `btn-press flex items-center justify-center gap-2 rounded-full min-h-[44px] text-xs font-semibold transition-colors ${
+                  isActive
+                    ? 'bg-[oklch(0.17_0.032_255)] text-white px-4 py-2.5'
+                    : 'text-[var(--ink-muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-subtle)] w-11 px-0'
+                }`
+              }
+            >
+              {({ isActive }) => (
+                <>
+                  <NavIcon name={item.key} className="w-[18px] h-[18px] shrink-0" />
+                  {isActive && <span>{item.label}</span>}
+                </>
+              )}
+            </NavLink>
+          ))}
+        </nav>
+      </div>
     </div>
   );
 }
